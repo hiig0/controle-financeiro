@@ -4,6 +4,7 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import HomeScreen from "./src/screens/HomeScreen";
 import FormScreen from "./src/screens/FormScreen";
@@ -13,9 +14,10 @@ const Tab = createBottomTabNavigator();
 
 export default function App() {
   return (
-    <SafeAreaProvider>
-      <FinanceProvider>
-        <NavigationContainer>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <FinanceProvider>
+          <NavigationContainer>
           <StatusBar style="dark" backgroundColor="#ffffff" />
 
           <Tab.Navigator
@@ -74,5 +76,6 @@ export default function App() {
         </NavigationContainer>
       </FinanceProvider>
     </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }

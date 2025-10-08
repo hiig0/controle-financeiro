@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { v4 as uuidv4 } from "uuid";
+import * as Crypto from "expo-crypto";
 
 export interface Transaction {
   id: string;
@@ -63,7 +63,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({
   const addTransaction = (transaction: Omit<Transaction, "id" | "date">) => {
     const newTransaction: Transaction = {
       ...transaction,
-      id: uuidv4(),
+      id: Crypto.randomUUID(),
       date: new Date().toISOString(),
     };
     setTransactions((prev) => [newTransaction, ...prev]);
